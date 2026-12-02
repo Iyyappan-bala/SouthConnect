@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SouthConnect | Contact Us</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main>
+    <header class="site-header">
+      <p class="eyebrow"><span class="brand-mark">SC</span> SouthConnect <span class="course-tag">CS 2205</span></p>
+      <h1>Let’s make the next conversation meaningful.</h1>
+      <p class="intro">A considered place to ask a question, share an idea, or find the right support for your journey.</p>
+    </header>
+
+    <div class="contact-layout">
+      <aside class="contact-panel" aria-labelledby="contact-panel-heading">
+        <p class="eyebrow">Start here</p>
+        <h2 id="contact-panel-heading">A direct line to our team.</h2>
+        <p>Tell us what you need, and we’ll make sure your message reaches the right person.</p>
+        <dl class="contact-details">
+          <div><dt>Email</dt><dd>hello@southconnect.example</dd></div>
+          <div><dt>Response time</dt><dd>Within one working day</dd></div>
+          <div><dt>Based in</dt><dd>Chennai · Bengaluru · Kochi</dd></div>
+        </dl>
+        <p class="panel-note">Thoughtful questions are always welcome.</p>
+      </aside>
+
+      <section class="form-card" aria-labelledby="contact-heading">
+        <div class="section-heading">
+          <p class="eyebrow">Contact form</p>
+          <h2 id="contact-heading">How can we help?</h2>
+          <p>Required fields are marked with an asterisk.</p>
+        </div>
+
+      <form id="contact-form" method="post" action="/api/contact">
+        <div class="field">
+          <label for="name">Name <span aria-hidden="true">*</span></label>
+          <input type="text" id="name" name="name" placeholder="Arjun Subramanian" required>
+        </div>
+
+        <div class="field">
+          <label for="email">Email <span aria-hidden="true">*</span></label>
+          <input type="email" id="email" name="email" placeholder="arjun@example.com" required>
+        </div>
+
+        <div class="field">
+          <label for="phone">Phone Number <span aria-hidden="true">*</span></label>
+          <input type="tel" id="phone" name="phone" inputmode="numeric"
+                 pattern="[0-9]{10}" placeholder="9876543210" required>
+        </div>
+
+        <div class="field field-wide">
+          <label for="message">Message <span aria-hidden="true">*</span></label>
+          <textarea id="message" name="message" rows="5" placeholder="Tell us how we can help..." required></textarea>
+        </div>
+
+        <fieldset class="choice-group">
+          <legend>Preferred Contact Method <span aria-hidden="true">*</span></legend>
+
+          <label>
+            <input type="radio" name="contactMethod" value="Email" required>
+            Email
+          </label>
+
+          <label>
+            <input type="radio" name="contactMethod" value="Phone">
+            Phone
+          </label>
+
+          <label>
+            <input type="radio" name="contactMethod" value="Both">
+            Both
+          </label>
+        </fieldset>
+
+        <div class="field">
+          <label for="inquiryType">Inquiry Type <span aria-hidden="true">*</span></label>
+          <select id="inquiryType" name="inquiryType" required>
+            <option value="">Select an inquiry type</option>
+            <option value="General Inquiry">General Inquiry</option>
+            <option value="Support Request">Support Request</option>
+            <option value="Feedback">Feedback</option>
+          </select>
+        </div>
+
+        <div class="form-actions">
+          <button class="button button-primary" type="submit">Submit with POST <span aria-hidden="true">↗</span></button>
+          <button id="preview-button" class="button button-secondary" type="button">Preview with GET</button>
+        </div>
+      </form>
+      <div id="status-message" class="status-message" role="status" aria-live="polite" hidden></div>
+      <section id="preview-section" class="preview-section" aria-labelledby="preview-title" tabindex="-1" hidden>
+        <p class="eyebrow">GET preview</p>
+        <h2 id="preview-title">Review your message</h2>
+        <p class="preview-note">This is a preview only. The information has not been submitted.</p>
+        <dl id="preview-list"></dl>
+      </section>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
